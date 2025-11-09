@@ -1,0 +1,513 @@
+{
+  "Breakfast": [
+    {
+      "code": "A01",
+      "name": "Smoked Salmon Sandwich",
+      "price": "13.5"
+    },
+    {
+      "code": "A02",
+      "name": "Smoked Turkey Sandwich",
+      "price": "12"
+    },
+    {
+      "code": "A03",
+      "name": "Pesto Halloumi Sandwich",
+      "price": "12.5"
+    },
+    {
+      "code": "A04",
+      "name": "Chicken Pesto Sandwich",
+      "price": "15.5"
+    },
+    {
+      "code": "A05",
+      "name": "Corroissat Fromage",
+      "price": "4"
+    },
+    {
+      "code": "A06",
+      "name": "Corroissat Chocolatte",
+      "price": "4"
+    },
+    {
+      "code": "A07",
+      "name": "Corroissat Thyme",
+      "price": "3"
+    },
+    {
+      "code": "A08",
+      "name": "Cinnamon Roll",
+      "price": "3.5"
+    },
+    {
+      "code": "A09",
+      "name": "Ciabatta Multicereal",
+      "price": "4"
+    }
+  ],
+  "Appetizers": [
+    {
+      "code": "A10",
+      "name": "Grilled Honey Zucchini",
+      "price": "7"
+    },
+    {
+      "code": "A11",
+      "name": "Sweet Burrata Boat",
+      "price": "10.5"
+    },
+    {
+      "code": "A12",
+      "name": "Cranberry Boat Potato",
+      "price": "8"
+    },
+    {
+      "code": "A13",
+      "name": "Parmigiana",
+      "price": "7.5"
+    },
+    {
+      "code": "A14",
+      "name": "Garlic Cheese Bread",
+      "price": "4.5"
+    },
+    {
+      "code": "A15",
+      "name": "Fuccai Bianca",
+      "price": "5"
+    },
+    {
+      "code": "A16",
+      "name": "Bruschetta Caprese",
+      "price": "9.5"
+    },
+    {
+      "code": "A17",
+      "name": "Bruschetta Classica",
+      "price": "5.5"
+    }
+  ],
+  "Salads": [
+    {
+      "code": "A18",
+      "name": "Quinoa Salad",
+      "price": "10"
+    },
+    {
+      "code": "A19",
+      "name": "Bresaola Salad",
+      "price": "17"
+    },
+    {
+      "code": "A20",
+      "name": "Salmon Salad",
+      "price": "18.5"
+    },
+    {
+      "code": "A21",
+      "name": "Classic Caesar Salad",
+      "price": "12"
+    },
+    {
+      "code": "A22",
+      "name": "Mango Goat Salad",
+      "price": "17.5"
+    }
+  ],
+  "Pizza": [
+    {
+      "code": "A23",
+      "name": "Margherita Pizza",
+      "price": "11"
+    },
+    {
+      "code": "A24",
+      "name": "Pepperoni Pizza",
+      "price": "13.5"
+    },
+    {
+      "code": "A25",
+      "name": "Veggie Pizza",
+      "price": "12.5"
+    },
+    {
+      "code": "A26",
+      "name": "Pesto Pizza",
+      "price": "15.5"
+    },
+    {
+      "code": "A27",
+      "name": "Truffle Pizza",
+      "price": "19"
+    },
+    {
+      "code": "A28",
+      "name": "Bresaola Pizza",
+      "price": "20"
+    },
+    {
+      "code": "A29",
+      "name": "Rocca Goat Pizza",
+      "price": "16"
+    },
+    {
+      "code": "A30",
+      "name": "4 Cheese Pizza",
+      "price": "14.5"
+    },
+    {
+      "code": "A31",
+      "name": "Burrata Pizza",
+      "price": "18"
+    }
+  ],
+  "Pasta": [
+    {
+      "code": "A32",
+      "name": "Spaghetti Pomodoro",
+      "price": "8"
+    },
+    {
+      "code": "A33",
+      "name": "Pesto Pasta",
+      "price": "12.5"
+    },
+    {
+      "code": "A34",
+      "name": "Truffle Ravioli",
+      "price": "21"
+    },
+    {
+      "code": "A35",
+      "name": "Gamberetti Rose",
+      "price": "14"
+    },
+    {
+      "code": "A36",
+      "name": "Lasagna",
+      "price": "17"
+    },
+    {
+      "code": "A37",
+      "name": "Alfredo",
+      "price": "13"
+    },
+    {
+      "code": "A38",
+      "name": "Gnocchi Rose",
+      "price": "11.5"
+    }
+  ],
+  "Platters": [
+    {
+      "code": "A39",
+      "name": "Pollo Funghi",
+      "price": "15.5"
+    },
+    {
+      "code": "A40",
+      "name": "Feletto Funghi",
+      "price": "24"
+    },
+    {
+      "code": "A41",
+      "name": "Polo Pistacchio Pesto",
+      "price": "17.5"
+    },
+    {
+      "code": "A42",
+      "name": "Feletto Pistacchio Pesto",
+      "price": "25"
+    },
+    {
+      "code": "A43",
+      "name": "Feletto Honey Butter",
+      "price": "25"
+    }
+  ],
+  "Hot Drinks": [
+    {
+      "code": "A44",
+      "name": "Espresso",
+      "price": "2.5"
+    },
+    {
+      "code": "A44",
+      "name": "Double Espresso",
+      "price": "3.5"
+    },
+    {
+      "code": "A44",
+      "name": "Cappuccino",
+      "price": "4.5"
+    },
+    {
+      "code": "A44",
+      "name": "Latte",
+      "price": "4.5"
+    },
+    {
+      "code": "A44",
+      "name": "Flavored Lattes",
+      "price": "5.5",
+      "note": "Hazelnut, Vanilla, Caramel, Mocha, Tiramisu"
+    }
+  ],
+  "Tea": [
+    {
+      "code": "A45",
+      "name": "English Breakfast",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Earl Grey",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Moroccan Green Tea",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Pineapple Turmeric Tea",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Rooibos Feel The Heat",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Mixed Berries Rooibos",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "Forest Berry Magic",
+      "price": "10"
+    },
+    {
+      "code": "A45",
+      "name": "White Tea",
+      "price": "10"
+    }
+  ],
+  "Iced Coffee": [
+    {
+      "code": "A46",
+      "name": "Iced Tiramisu",
+      "price": "8"
+    },
+    {
+      "code": "A46",
+      "name": "Iced Americano",
+      "price": "4"
+    },
+    {
+      "code": "A46",
+      "name": "Iced Latte",
+      "price": "5"
+    },
+    {
+      "code": "A46",
+      "name": "Iced Flavored Latte",
+      "price": "6",
+      "note": "Hazelnut, Vanilla, Caramel, Mocha"
+    }
+  ],
+  "Frappe": [
+    {
+      "code": "A47",
+      "name": "Mocha Frappe",
+      "price": "6"
+    },
+    {
+      "code": "A47",
+      "name": "Vanilla Frappe",
+      "price": "6"
+    }
+  ],
+  "Smoothies": [
+    {
+      "code": "A48",
+      "name": "Mango",
+      "price": "6"
+    },
+    {
+      "code": "A48",
+      "name": "Strawberry",
+      "price": "6"
+    },
+    {
+      "code": "A48",
+      "name": "Mixed Berries",
+      "price": "6"
+    },
+    {
+      "code": "A48",
+      "name": "Tropical Fruits",
+      "price": "6"
+    }
+  ],
+  "Refreshers": [
+    {
+      "code": "A49",
+      "name": "Iced Tea Peach",
+      "price": "3"
+    },
+    {
+      "code": "A49",
+      "name": "Passion Fruit",
+      "price": "8"
+    },
+    {
+      "code": "A49",
+      "name": "Mojito",
+      "price": "7"
+    },
+    {
+      "code": "A49",
+      "name": "Flavored Mojito",
+      "price": "8"
+    },
+    {
+      "code": "A49",
+      "name": "Four Berries",
+      "price": "5.5"
+    }
+  ],
+  "Specials": [
+    {
+      "code": "S1",
+      "name": "Virgin Gin Basil",
+      "price": "6.5"
+    },
+    {
+      "code": "S2",
+      "name": "Honey Grape",
+      "price": "6.5"
+    },
+    {
+      "code": "S3",
+      "name": "Cherry Ginger",
+      "price": "6.5"
+    },
+    {
+      "code": "S4",
+      "name": "Flower Power",
+      "price": "6.5"
+    },
+    {
+      "code": "S5",
+      "name": "Iced Matcha",
+      "price": "5.5"
+    },
+    {
+      "code": "S6",
+      "name": "Strawberry Matcha",
+      "price": "6"
+    }
+  ],
+  "Drinks": [
+    {
+      "code": "D1",
+      "name": "Soft Drinks",
+      "price": "1.5"
+    },
+    {
+      "code": "D2",
+      "name": "Small Water",
+      "price": "1"
+    },
+    {
+      "code": "D3",
+      "name": "Large Water",
+      "price": "2"
+    }
+  ],
+  "Milkshakes": [
+    {
+      "code": "A50",
+      "name": "Oreo",
+      "price": "6"
+    },
+    {
+      "code": "A50",
+      "name": "Double Chocolate",
+      "price": "6"
+    },
+    {
+      "code": "A50",
+      "name": "Strawberry",
+      "price": "6"
+    },
+    {
+      "code": "A50",
+      "name": "Vanilla",
+      "price": "6"
+    }
+  ],
+  "Shisha": [
+    {
+      "code": "A51",
+      "name": "Tafeh",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "7amed w Nanaa",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "Einab",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "Einab w Nanaa",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "Tut",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "Nakha",
+      "price": "7"
+    },
+    {
+      "code": "A51",
+      "name": "Ajami",
+      "price": "7"
+    }
+  ],
+  "Dessert": [
+    {
+      "code": "A52",
+      "name": "Calzoni",
+      "price": "10"
+    },
+    {
+      "code": "A52",
+      "name": "Nutella Pizza",
+      "price": "10"
+    },
+    {
+      "code": "A52",
+      "name": "Caramel Divine",
+      "price": "10"
+    },
+    {
+      "code": "A52",
+      "name": "Foundont",
+      "price": "10"
+    }
+  ]
+}
