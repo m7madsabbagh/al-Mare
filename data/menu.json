@@ -22,17 +22,17 @@
     },
     {
       "code": "A05",
-      "name": "Corroissat Fromage",
+      "name": "Croissant Fromage",
       "price": "4"
     },
     {
       "code": "A06",
-      "name": "Corroissat Chocolatte",
+      "name": "Croissant Chocolatte",
       "price": "4"
     },
     {
       "code": "A07",
-      "name": "Corroissat Thyme",
+      "name": "Croissant Thyme",
       "price": "3"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "code": "A15",
-      "name": "Fuccai Bianca",
+      "name": "Focaccia Bianca",
       "price": "5"
     },
     {
@@ -153,7 +153,7 @@
     },
     {
       "code": "A30",
-      "name": "4 Cheese Pizza",
+      "name": "Four Cheese Pizza",
       "price": "14.5"
     },
     {
@@ -207,7 +207,7 @@
     },
     {
       "code": "A40",
-      "name": "Feletto Funghi",
+      "name": "Filetto Funghi",
       "price": "24"
     },
     {
@@ -222,7 +222,7 @@
     },
     {
       "code": "A43",
-      "name": "Feletto Honey Butter",
+      "name": "Filetto Honey Butter",
       "price": "25"
     }
   ],
@@ -258,42 +258,42 @@
     {
       "code": "A45",
       "name": "English Breakfast",
-      "price": "10"
+      "price": "2"
     },
     {
       "code": "A45",
       "name": "Earl Grey",
-      "price": "10"
+      "price": "2"
     },
     {
       "code": "A45",
       "name": "Moroccan Green Tea",
-      "price": "10"
+      "price": "3"
     },
     {
       "code": "A45",
       "name": "Pineapple Turmeric Tea",
-      "price": "10"
+      "price": "3"
     },
     {
       "code": "A45",
       "name": "Rooibos Feel The Heat",
-      "price": "10"
+      "price": "3.5"
     },
     {
       "code": "A45",
       "name": "Mixed Berries Rooibos",
-      "price": "10"
+      "price": "3"
     },
     {
       "code": "A45",
       "name": "Forest Berry Magic",
-      "price": "10"
+      "price": "3"
     },
     {
       "code": "A45",
       "name": "White Tea",
-      "price": "10"
+      "price": "1"
     }
   ],
   "Iced Coffee": [
@@ -454,22 +454,22 @@
   "Shisha": [
     {
       "code": "A51",
-      "name": "Tafeh",
+      "name": "Teffah",
       "price": "7"
     },
     {
       "code": "A51",
-      "name": "7amed w Nanaa",
+      "name": "7amod w Na3 Na3",
       "price": "7"
     },
     {
       "code": "A51",
-      "name": "Einab",
+      "name": "3inab",
       "price": "7"
     },
     {
       "code": "A51",
-      "name": "Einab w Nanaa",
+      "name": "3inab w Na3 Na3",
       "price": "7"
     },
     {
@@ -497,17 +497,17 @@
     {
       "code": "A52",
       "name": "Nutella Pizza",
-      "price": "10"
+      "price": "8"
     },
     {
       "code": "A52",
-      "name": "Caramel Divine",
-      "price": "10"
+      "name": "Caramel Pain Perdu",
+      "price": "13"
     },
     {
       "code": "A52",
-      "name": "Foundont",
-      "price": "10"
+      "name": "Fondant",
+      "price": "6"
     }
   ]
 }

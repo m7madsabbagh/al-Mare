@@ -1,5 +1,4 @@
 
-/* Theme: al Mare — luxury, coastal */
 :root{
   --navy:#0D1B2A;
   --sea:#1B3B5F;
@@ -13,11 +12,30 @@
   --space:8px;
 }
 
+/* Agraham font */
+@font-face {
+  font-family: 'Agraham';
+  src: url('../fonts/Agraham-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'SakkalMajalla';
+  src: url('../assets/fonts/SakkalMajalla.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  body{
+  font-family: 'SakkalMajalla', sans-serif;
+}
+
   color:var(--charcoal);
   background:var(--ivory);
   line-height:1.6;
@@ -46,48 +64,47 @@ button,.btn{
 }
 .btn:hover{background:var(--gold); color:var(--navy); transform:translateY(-1px)}
 
+/* Header / nav */
 .header{
-  position:sticky; top:0; z-index:50;
+  position:sticky; top:0; z-index:60;
   backdrop-filter:saturate(150%) blur(8px);
   background:rgba(248,246,241,.7);
   border-bottom:1px solid rgba(0,0,0,.06);
 }
-.header .inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
-.nav a{padding:10px 12px; border-bottom:2px solid transparent}
+.header .inner{display:flex; align-items:center; gap:12px; justify-content:space-between; padding:14px 0}
+.nav{display:flex; gap:4px; align-items:center}
+.nav a{padding:10px 12px; border-bottom:2px solid transparent; font-weight:600}
 .nav a:hover{border-bottom-color:var(--gold)}
 
-.hero{
-  min-height:70vh;
-  display:grid; place-items:center;
-  background:
-    linear-gradient(rgba(13,27,42,.35), rgba(13,27,42,.35)),
-    url('../assets/images/hero.jpg') center/cover no-repeat;
-  color:white;
-  text-align:center;
+/* Hamburger + Drawer */
+.hamburger{
+  display:inline-flex; flex-direction:column; gap:4px;
+  width:40px; height:40px; align-items:center; justify-content:center;
+  background:transparent; border:none; cursor:pointer;
 }
-.hero .sub{font-size:20px; opacity:.95; margin:12px 0 24px}
-.hero .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.hamburger span{
+  width:22px; height:2px; background:var(--navy); border-radius:2px; transition:transform .2s ease, opacity .2s ease;
+}
+.hamburger[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.hamburger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
 
-.grid{display:grid; gap:24px}
-.grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
-@media (max-width:900px){ .grid-3{grid-template-columns:1fr}}
+.drawer{
+  position:fixed; inset:64px 0 0 auto;
+  width:280px; max-width:85vw; height:calc(100dvh - 64px);
+  background:#fff; box-shadow: -8px 0 24px rgba(0,0,0,.08);
+  border-top-left-radius:16px; border-bottom-left-radius:16px;
+  transform:translateX(100%); transition:transform .25s ease;
+  z-index:70;
+}
+.drawer.open{ transform:translateX(0); }
+.drawer-nav{ display:flex; flex-direction:column; padding:16px; gap:8px; }
+.drawer-nav a{ padding:12px 14px; border-radius:10px; font-weight:600; }
+.drawer-nav a:hover{ background:rgba(201,157,77,.12); }
+.scrim{ position:fixed; inset:0; background:rgba(0,0,0,.3); z-index:65; }
+body.no-scroll{ overflow:hidden; }
 
-.card{background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
-.card img{width:100%; height:220px; object-fit:cover; border-radius:16px;}
-
-.menu-section .category{margin-bottom:48px}
-.menu-items{display:grid; grid-template-columns:1fr auto; gap:8px 24px; align-items:baseline}
-.item-name{display:flex; gap:10px; align-items:baseline}
-.item-code{background:var(--gold); color:#0d1b2a; font-weight:700; padding:2px 8px; border-radius:6px; font-size:14px}
-.item-price{color:var(--gold); font-weight:700}
-
-.band{background:white; border-top:1px solid rgba(0,0,0,.06); border-bottom:1px solid rgba(0,0,0,.06)}
-.footer{padding:32px 0; color:#fff; background:linear-gradient(90deg, var(--navy), var(--sea))}
-.footer a{opacity:.9}
-.footer a:hover{opacity:1; text-decoration:underline}
-.hours{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
-@media (max-width:700px){ .hours{grid-template-columns:1fr}}
-
+/* Hero */
 .hero{
   min-height:70vh;
   display:grid; place-items:center;
@@ -111,3 +128,103 @@ button,.btn{
   background:linear-gradient(rgba(13,27,42,.45), rgba(13,27,42,.45));
   z-index:1; pointer-events:none;
 }
+
+/* Grid & cards */
+.grid{display:grid; gap:24px}
+.grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+@media (max-width:900px){ .grid-3{grid-template-columns:1fr}}
+.card{background:white; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+.card img{width:100%; height:220px; object-fit:cover; border-radius:16px;}
+
+/* Menu layout */
+.menu-section .category{margin-bottom:48px}
+.menu-items{display:grid; grid-template-columns:1fr auto; gap:8px 24px; align-items:baseline}
+.item-name{display:flex; gap:10px; align-items:baseline}
+.item-code{background-color: #FAB042; color:#0d1b2a; font-weight:700; padding:2px 8px; border-radius:6px; font-size:14px}
+.item-price{color:var(--black); font-weight:700}
+
+/* Bands / Footer */
+.band{background:white; border-top:1px solid rgba(0,0,0,.06); border-bottom:1px solid rgba(0,0,0,.06)}
+.footer{padding:32px 0; color:#fff; background:linear-gradient(90deg, var(--navy), var(--sea))}
+.footer a{opacity:.9}
+.footer a:hover{opacity:1; text-decoration:underline}
+.hours{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+@media (max-width:700px){ .hours{grid-template-columns:1fr}}
+
+.badge{font-size:12px; padding:4px 10px; border:1px solid var(--gold); border-radius:999px; color:var(--navy)}
+.lead{font-size:22px; max-width:70ch}
+.kicker{letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:600; font-size:12px}
+.sep{height:1px; background:linear-gradient(90deg, transparent, rgba(201,157,77,.6), transparent); margin:24px 0}
+.small{font-size:14px; opacity:.8}
+.form-center{ max-width:720px; margin:0 auto; }
+.social-list{ display:flex; flex-direction:column; }
+.social-list a{
+  display:flex; align-items:center; gap:10px;
+  padding:12px 0;
+  border-top:1px solid rgba(0,0,0,.08);
+  font-family: 'Playfair Display', serif;
+  font-size:18px;
+}
+.social-list a:last-child{ border-bottom:1px solid rgba(0,0,0,.08); }
+.social-icon{ width:20px; height:20px; display:inline-block; }
+
+/* Responsive: hide hamburger on wide screens */
+@media (min-width: 980px){
+  .hamburger{ display:none; }
+  .drawer{ display:none; }
+}
+
+/* ===============================
+   Logo background for full nav bar
+   =============================== */
+   .header.logo-bg {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+  
+  .header.logo-bg .inner {
+    position: relative;
+    z-index: 1; /* keep content above the logo background */
+  }
+  
+  /* Logo covers entire nav bar */
+  .header.logo-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(248,246,241,.80), rgba(248,246,241,.80)),
+      url("/assets/images/logo-wide.jpg") center/cover no-repeat; 
+      filter: brightness(3.4);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Slightly adjust for smaller screens */
+  @media (max-width: 700px) {
+    .header.logo-bg::before {
+      background:
+        linear-gradient(to bottom, rgba(248,246,241,.90), rgba(248,246,241,.90)),
+        url("/assets/images/logo-wide.jpg") center/cover no-repeat;
+    }
+  }
+  
+  /* Apply Agraham to selected text areas */
+/* Apply Agraham to selected text areas */
+h1, h2, h3, h4,
+.nav a,
+.badge,
+.kicker,
+.menu-section .category h3,
+.btn, 
+.cta-row .btn,
+.footer h4 {
+  font-family: 'Agraham', 'Playfair Display', serif;
+  letter-spacing: 0;
+}
+
+.hero h1 {
+  color: #D9D9D9; /* or any color you want */
+}
+

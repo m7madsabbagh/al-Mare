@@ -1,10 +1,10 @@
 
-async function loadJSON(path){
+ /*async function loadJSON(path){
   const res = await fetch(path);
   return await res.json();
 }
-
 function money(v){ return `${parseFloat(v).toString()}$`; }
+
 
 function renderMenu(menu){
   const root = document.querySelector('#menu-root');
@@ -29,6 +29,7 @@ function renderMenu(menu){
     root.appendChild(sec);
   });
 }
+
 
 function renderImages(imgs){
   const hero = document.querySelector('.hero');
@@ -56,32 +57,14 @@ function smoothNav(){
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
     a.addEventListener('click', (e)=>{
       e.preventDefault();
-      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      target.scrollIntoView({behavior:'smooth'});
+
+      if (a.hasAttribute('data-drawer-link')) closeDrawer();
     });
   });
 }
-
-document.addEventListener('DOMContentLoaded', async ()=>{
-  try{
-    const [menu, imgs] = await Promise.all([
-      loadJSON('data/menu.json'),
-      loadJSON('data/images.json')
-    ]);
-    renderMenu(menu);
-    renderImages(imgs);
-
-    // ✅ start slideshow (falls back if JSON key missing)
-    startHeroSlideshow(
-      (imgs && imgs.heroSlides) || [
-        "assets/images/hero/hero-1.jpg",
-        "assets/images/hero/hero-2.jpg"
-      ]
-    );
-  }catch(e){ console.warn('Using defaults', e); }
-
-  smoothNav();
-});
-
 
 function startHeroSlideshow(slides){
   const el = document.querySelector(".hero-slideshow");
@@ -90,10 +73,7 @@ function startHeroSlideshow(slides){
   let i = 0;
   const set = (src)=>{ el.style.backgroundImage = `url(${src})`; };
 
-  // first image
   set(slides[0]);
-
-  // cycle
   setInterval(()=>{
     el.classList.add("fade");
     setTimeout(()=>{
@@ -104,9 +84,6 @@ function startHeroSlideshow(slides){
   }, 6000);
 }
 
-
-
-// Contact form — local demo (no backend). Replace with a real endpoint later.
 function contactFormHandler(){
   const form = document.getElementById('contact-form');
   if(!form) return;
@@ -117,22 +94,245 @@ function contactFormHandler(){
     const data = Object.fromEntries(new FormData(form).entries());
 
     try {
-      // Local demo inbox so you can see it working immediately
       const inbox = JSON.parse(localStorage.getItem('almare_inbox') || '[]');
       inbox.push({ ...data, ts: new Date().toISOString() });
       localStorage.setItem('almare_inbox', JSON.stringify(inbox));
 
       status.textContent = 'Grazie! Your message has been successfully sent!';
       form.reset();
-
-      // Want WhatsApp fallback? Uncomment the next line:
-      // window.open(`https://wa.me/96171143914?text=${encodeURIComponent(data.name + ' — ' + data.message)}`);
     } catch (err) {
       status.textContent = 'Sorry, something went wrong. Please try WhatsApp or call.';
     }
   });
 }
 
-// ensure it runs
-document.addEventListener('DOMContentLoaded', contactFormHandler);
+// ADDED: Drawer logic
+const drawer = {
+  el: null, scrim: null, btn: null,
+  init(){
+    this.el = document.getElementById('drawer');
+    this.scrim = document.getElementById('scrim');
+    this.btn = document.getElementById('menu-toggle');
+    if(!this.el || !this.btn || !this.scrim) return;
 
+    this.btn.addEventListener('click', ()=> {
+      const open = this.btn.getAttribute('aria-expanded') === 'true';
+      if (open) closeDrawer(); else openDrawer();
+    });
+    this.scrim.addEventListener('click', closeDrawer);
+    window.addEventListener('keydown', (e)=>{
+      if (e.key === 'Escape') closeDrawer();
+    });
+  }
+};
+
+function openDrawer(){
+  const el = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const btn = document.getElementById('menu-toggle');
+  if(!el || !scrim || !btn) return;
+
+  el.classList.add('open');
+  el.setAttribute('aria-hidden','false');
+  scrim.hidden = false;
+  document.body.classList.add('no-scroll');
+  btn.setAttribute('aria-expanded','true');
+}
+function closeDrawer(){
+  const el = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const btn = document.getElementById('menu-toggle');
+  if(!el || !scrim || !btn) return;
+
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden','true');
+  scrim.hidden = true;
+  document.body.classList.remove('no-scroll');
+  btn.setAttribute('aria-expanded','false');
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', async ()=>{
+  try{
+    const [menu, imgs] = await Promise.all([
+      loadJSON('data/menu.json'),
+      loadJSON('data/images.json')
+    ]);
+    renderMenu(menu);
+    renderImages(imgs);
+
+    startHeroSlideshow(
+      (imgs && imgs.heroSlides) || [
+        "assets/images/hero/hero-1.jpg",
+        "assets/images/hero/hero-2.jpg"
+      ]
+    );
+  }catch(e){ console.warn('Using defaults', e); }
+
+  drawer.init();     
+  smoothNav();
+  contactFormHandler();
+});
+
+
+(function initDrawer(){
+  const drawer = document.getElementById('drawer');
+  const btn = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('drawerClose');
+  const scrim = document.getElementById('drawerScrim');
+
+  if(!drawer || !btn) return;
+
+  const open = () => {
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden'; // prevent body scroll
+  };
+
+  const close = () => {
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = ''; // restore scroll
+  };
+
+  btn.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  scrim?.addEventListener('click', close);
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && drawer.classList.contains('is-open')) close();
+  });
+
+  drawer.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      close();
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+*/
+
+// ---------- Utilities ----------
+async function loadJSON(path){ const res = await fetch(path); return await res.json(); }
+function money(v){ return `${parseFloat(v).toString()}$`; }
+
+// ---------- Menu Renderer (used only where #menu-root exists) ----------
+function renderMenu(menu){
+  const root = document.querySelector('#menu-root');
+  if (!root) return;
+  root.innerHTML = '';
+  Object.entries(menu).forEach(([category, items]) => {
+    const sec = document.createElement('div');
+    sec.className = 'category';
+    sec.innerHTML = `<h3>${category}</h3>`;
+    const list = document.createElement('div');
+    list.className = 'menu-items';
+    items.forEach(it => {
+      const name = document.createElement('div');
+      name.className = 'item-name';
+      name.innerHTML = `<span class='item-code'>${it.code || ''}</span> ${it.name} ${it.note ? `<span class='small'>— ${it.note}</span>`:''}`;
+      const price = document.createElement('div');
+      price.className = 'item-price';
+      price.textContent = money(it.price);
+      list.appendChild(name);
+      list.appendChild(price);
+    });
+    sec.appendChild(list);
+    root.appendChild(sec);
+  });
+}
+
+// ---------- Images / Hero ----------
+function startHeroSlideshow(slides){
+  const el = document.querySelector(".hero-slideshow");
+  if (!el || !slides || !slides.length) return;
+  let i = 0;
+  const set = (src)=>{ el.style.backgroundImage = `url(${src})`; };
+  set(slides[0]);
+  setInterval(()=>{
+    el.classList.add("fade");
+    setTimeout(()=>{
+      i = (i + 1) % slides.length;
+      set(slides[i]);
+      el.classList.remove("fade");
+    }, 450);
+  }, 6000);
+}
+
+// ---------- Nav Smooth Scroll ----------
+function smoothNav(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const href = a.getAttribute('href');
+      const samePageAnchor = href && href.startsWith('#');
+      if (!samePageAnchor) return; // let normal navigation happen
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (!target) return;
+      target.scrollIntoView({behavior:'smooth'});
+      if (a.hasAttribute('data-drawer-link')) closeDrawer();
+    });
+  });
+}
+
+// ---------- Drawer ----------
+const drawer = {
+  el: null, scrim: null, btn: null,
+  init(){
+    this.el = document.getElementById('drawer');
+    this.scrim = document.getElementById('scrim');
+    this.btn = document.getElementById('menu-toggle');
+    if(!this.el || !this.btn || !this.scrim) return;
+    this.btn.addEventListener('click', ()=> {
+      const open = this.btn.getAttribute('aria-expanded') === 'true';
+      if (open) closeDrawer(); else openDrawer();
+    });
+    this.scrim.addEventListener('click', closeDrawer);
+    window.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closeDrawer(); });
+  }
+};
+
+function openDrawer(){
+  const el = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const btn = document.getElementById('menu-toggle');
+  if(!el || !scrim || !btn) return;
+  el.classList.add('open');
+  el.setAttribute('aria-hidden','false');
+  scrim.hidden = false;
+  document.body.classList.add('no-scroll');
+  btn.setAttribute('aria-expanded','true');
+}
+
+function closeDrawer(){
+  const el = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const btn = document.getElementById('menu-toggle');
+  if(!el || !scrim || !btn) return;
+  el.classList.remove('open');
+  el.setAttribute('aria-hidden','true');
+  scrim.hidden = true;
+  document.body.classList.remove('no-scroll');
+  btn.setAttribute('aria-expanded','false');
+}
+
+// ---------- INIT ----------
+document.addEventListener('DOMContentLoaded', async ()=>{
+  // header bits
+  drawer.init();
+  smoothNav();
+
+  // Only home page has slideshow
+  if (document.querySelector('.hero-slideshow')) {
+    try {
+      const imgs = await (await fetch('data/images.json')).json();
+      startHeroSlideshow(imgs.heroSlides || [
+        "assets/images/hero/hero-1.jpg",
+        "assets/images/hero/hero-3-2.jpg"
+      ]);
+    } catch(e){ /* ignore, no slideshow fallback */ }
+  }
+});

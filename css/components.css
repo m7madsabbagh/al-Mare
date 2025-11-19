@@ -1,5 +1,5 @@
 
-/* Small utilities & component styles */
+ Small utilities & component styles 
 .badge{font-size:12px; padding:4px 10px; border:1px solid var(--gold); border-radius:999px; color:var(--navy)}
 .lead{font-size:22px; max-width:70ch}
 .gallery{columns:3 280px; column-gap:16px}
@@ -31,3 +31,8 @@
     background: #fff;
   }
   
+  /* Minimal extra styles; extend if needed */
+.sub{opacity:.95; margin:0 0 18px; font-size:18px}
+.cta-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
+.gallery{columns:3 280px; column-gap:16px}
+.gallery img{width:100%; margin:0 0 16px; border-radius:16px; box-shadow:var(--shadow)}

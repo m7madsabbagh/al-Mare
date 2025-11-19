@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave a Review — al Mare</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container inner">
+      <div style="display:flex; align-items:center; gap:12px">
+        <div class="badge">al Mare</div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="index.html#visit">Find Us</a>
+      </nav>
+      <button id="menu-toggle" class="hamburger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="drawer" class="drawer" aria-hidden="true">
+      <nav class="drawer-nav" aria-label="More">
+        <a href="index.html#home" data-drawer-link>Home</a>
+        <a href="menu.html" data-drawer-link>Menu</a>
+        <a href="review.html" data-drawer-link>Leave a Review</a>
+        <a href="index.html#visit" data-drawer-link>Find Us</a>
+      </nav>
+    </div>
+    <div id="scrim" class="scrim" hidden></div>
+  </header>
+
+  <main>
+    <section class="band" id="review">
+      <div class="container">
+        <h1 style="text-align:center">Leave us a review</h1>
+
+        <form
+  id="review-form"
+  class="card form-center"
+  action="https://formspree.io/f/xzzoeldv"
+  method="POST"
+  style="display:grid; gap:12px; max-width:720px; margin:24px auto 0"
+>
+
+          <!-- Full Name -->
+          <div>
+            <label for="rname">Full Name</label><br />
+            <input
+              id="rname"
+              name="name"
+              required
+              placeholder="Your name"
+              style="width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px"
+            />
+          </div>
+
+          <!-- Phone Number -->
+          <div>
+            <label for="rphone">Phone Number</label><br />
+            <input
+              id="rphone"
+              name="phone"
+              type="tel"
+              placeholder="+961 71 14 39 14"
+              style="width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px"
+            />
+          </div>
+
+          <!-- Email (with proper format) -->
+          <div>
+            <label for="remail">Email</label><br />
+            <input
+              id="remail"
+              name="email"
+              type="email"
+              required
+              placeholder="name@example.com"
+              style="width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px"
+            />
+          </div>
+
+          <!-- Rating -->
+          <div>
+            <label for="rating">Rating</label><br />
+            <select
+              id="rating"
+              name="rating"
+              required
+              style="width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px"
+            >
+              <option value="">Choose…</option>
+              <option>5 — Excellent</option>
+              <option>4 — Very good</option>
+              <option>3 — Good</option>
+              <option>2 — Fair</option>
+              <option>1 — Poor</option>
+            </select>
+          </div>
+
+          <!-- Review message -->
+          <div>
+            <label for="rmessage">Your review</label><br />
+            <textarea
+              id="rmessage"
+              name="message"
+              required
+              rows="5"
+              placeholder="Tell us about your experience"
+              style="width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:12px"
+            ></textarea>
+          </div>
+
+          <div class="small">By submitting, you agree to be contacted by al Mare if needed.</div>
+
+          <button class="btn" type="submit">Submit review</button>
+          <div id="review-status" class="small" style="text-align:center"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap">
+      <div>© <span id="year"></span> al Mare</div>
+      <div class="social-list" style="min-width:220px">
+        <a href="https://www.instagram.com/almare.lb?igsh=MXFxY3ZhdXNrdDBucw==" target="_blank" rel="noopener">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="white" opacity=".9"/>
+            <circle cx="12" cy="12" r="4.2" stroke="white" opacity=".9"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" opacity=".9"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14.5 8H16V5h-2c-2 0-3.5 1.5-3.5 3.5V11H8v3h2.5v5H14v-5h2.1l.4-3H14v-2.2c0-.5.4-.8.9-.8Z"
+                  fill="white" opacity=".9"/>
+          </svg>
+          Facebook
+        </a>
+        <a href="https://wa.me/96171143914" target="_blank" rel="noopener">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.2A8.2 8.2 0 0 1 7 18.7L3 21l2.4-4A8.2 8.2 0 1 1 20 11.2Z" stroke="white" opacity=".9"/>
+            <path d="M9.5 8.7c0 3 3.3 5.8 5 5.8.5 0 1.3-.4 1.6-.9l.3-.6c.1-.2.1-.4-.2-.5l-1.6-.7a.6.6 0 0 0-.6.1l-.7.5c-.3.2-.7 0-1.6-1-.9-.9-1.2-1.3-1-1.6l.5-.7a.6.6 0 0 0 .1-.6l-.7-1.6c-.1-.3-.3-.3-.5-.2l-.6.3c-.5.3-.9 1.1-.9 1.6Z"
+                  fill="white" opacity=".9"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  
+    const form = document.getElementById('review-form');
+    const status = document.getElementById('review-status');
+  
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending your review...';
+  
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+  
+        if (response.ok) {
+          status.textContent = 'Grazie! Your review has been received.';
+          form.reset();
+        } else {
+          status.textContent = 'Something went wrong. Please try again in a moment.';
+        }
+      } catch (error) {
+        status.textContent = 'Network error. Please check your connection and try again.';
+      }
+    });
+  </script>
+  
+</body>
+</html>
